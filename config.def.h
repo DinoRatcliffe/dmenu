@@ -10,9 +10,10 @@ static const char *fonts[] = {
 static const char *prompt      = NULL;      /* -p  option; prompt to the left of input field */
 static const char *colors[SchemeLast][2] = {
 	/*     fg         bg       */
-	[SchemeNorm] = { "#f8f8f2", "#282a36" },
-	[SchemeSel] = { "#f8f8f2", "#6272a4" },
+	[SchemeNorm] = { "#fafafa", "#121212" },
+	[SchemeSel] = { "#fafafa", "#262626" },
 	[SchemeOut] = { "#000000", "#00ffff" },
+	[SchemeBorder] = { "#00ff00", "#000000" },
 };
 /* -l option; if nonzero, dmenu uses vertical list with given number of lines */
 static unsigned int lines      = 0;
@@ -22,6 +23,9 @@ static unsigned int lines      = 0;
  * for example: " /?\"&[]"
  */
 static const char worddelimiters[] = " ";
+
+/* Size of the window border */
+static unsigned int border_width = 0;
 
 /*
  * User prefix matching by default; can be inverted with the -x flag.
